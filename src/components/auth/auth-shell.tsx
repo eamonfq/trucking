@@ -38,12 +38,12 @@ export async function AuthShell({ eyebrow, title, description, children }: { eye
         <div className="flex flex-col gap-7">
           <div className="flex flex-col gap-3.5">
             <h2 className="font-display text-[2.75rem] font-extrabold leading-none tracking-[-.03em] text-white">{t("Compra en USA,")}<br />{t("recibe en México.")}</h2>
-            <p className="max-w-md text-base leading-relaxed text-[#A8B2CA]">{t("Cada cuenta incluye una dirección de bodega en Miami y un número de casillero para identificar tus compras.")}</p>
+            <p className="max-w-md text-base leading-relaxed text-[#A8B2CA]">{t("Cada cuenta incluye una dirección de bodega en USA y un número de casillero para identificar tus compras.")}</p>
           </div>
           <div className="flex flex-col gap-3.5 rounded-lg border border-navy-700 bg-navy-800 p-6">
             <p className="text-[.6875rem] font-semibold uppercase tracking-[.14em] text-[#A8B2CA]">{t("Casillero")}</p>
             <p className="font-display text-3xl font-extrabold tracking-[-.02em] text-brand-300">AL-MX-0001</p>
-            <p className="pending-data rounded-md p-3.5 text-sm leading-6 text-[#A8B2CA]">{COMPANY.warehouseAddress === "Dirección de bodega en Miami por confirmar" ? t("Dirección de bodega en Miami por confirmar") : COMPANY.warehouseAddress}</p>
+            <p className="pending-data rounded-md p-3.5 text-sm leading-6 text-[#A8B2CA]">{COMPANY.warehouseAddress === "Dirección de bodega en USA por confirmar" ? t("Dirección de bodega en USA por confirmar") : COMPANY.warehouseAddress}</p>
           </div>
           <ul className="flex flex-col">
             {BENEFITS.map((benefit) => (

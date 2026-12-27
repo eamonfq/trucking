@@ -126,4 +126,4 @@ Siguen abiertas:
 6. ¿Se activará la indexación en Google? (decide la fase 5).
 7. Etiqueta y manifiesto quedaron bilingües. ¿Les basta, o prefieren un idioma por almacén?
 
-El contenido de marketing traduce lo que hoy dice el sitio, incluidas las referencias a Miami y a Nuevo Laredo en el mapa. Corregir ese contenido es un tema aparte (ver «Rastreo público» en progreso.md).
+El contenido de marketing traduce lo que hoy dice el sitio, incluida la referencia a Nuevo Laredo en el mapa. «Miami» se cambió por «USA» el 2026-12-26 (ver decisiones.md).

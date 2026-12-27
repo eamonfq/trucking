@@ -3,22 +3,26 @@
 import {boxWeightLabel,receptionConceptSummaries} from "@/lib/utils/reception-display";
 import {formatDimensions} from "@/lib/utils/format";
 import {readFileSync} from 'node:fs';
-import {Document,Image,Page,StyleSheet,Text,View} from '@react-pdf/renderer';
+import {Document,Image,Page,Path,StyleSheet,Svg,Text,View} from '@react-pdf/renderer';
 import type {Box,Invoice} from '@/lib/types';
 import {invoiceTotal} from '@/lib/utils/invoices';
+import {qrPath} from '@/lib/utils/qr-path';
 import {getStatusLabel} from '@/lib/config/status';
 import type {Locale} from '@/lib/i18n/config';
 import {pdfInvoice,pdfStoredTexts} from '@/lib/i18n/catalogs/pdf-invoice';
 import {translateMessage,translator} from '@/lib/i18n/translate';
-const s=StyleSheet.create({page:{padding:12,fontFamily:'Helvetica',fontSize:9,color:'#111',lineHeight:1.4},logo:{width:105,height:43,objectFit:'contain',alignSelf:'center',marginBottom:8},title:{fontFamily:'Helvetica-Bold',fontSize:13,textAlign:'center'},center:{textAlign:'center',marginBottom:5},section:{borderTopWidth:0.5,borderColor:'#888',paddingTop:8,marginTop:8},bold:{fontFamily:'Helvetica-Bold'},row:{flexDirection:'row',justifyContent:'space-between',gap:6,marginTop:3},amount:{fontFamily:'Helvetica-Bold',textAlign:'right'},small:{fontSize:8},total:{fontSize:13,fontFamily:'Helvetica-Bold',marginTop:8},note:{fontSize:8,marginTop:12,textAlign:'center'}});
+const s=StyleSheet.create({page:{padding:12,fontFamily:'Helvetica',fontSize:9,color:'#111',lineHeight:1.4},logo:{width:105,height:43,objectFit:'contain',alignSelf:'center',marginBottom:8},title:{fontFamily:'Helvetica-Bold',fontSize:13,textAlign:'center'},center:{textAlign:'center',marginBottom:5},section:{borderTopWidth:0.5,borderColor:'#888',paddingTop:8,marginTop:8},bold:{fontFamily:'Helvetica-Bold'},row:{flexDirection:'row',justifyContent:'space-between',gap:6,marginTop:3},amount:{fontFamily:'Helvetica-Bold',textAlign:'right'},small:{fontSize:8},total:{fontSize:13,fontFamily:'Helvetica-Bold',marginTop:8},note:{fontSize:8,marginTop:12,textAlign:'center'},track:{borderTopWidth:0.5,borderColor:'#888',paddingTop:10,marginTop:12,alignItems:'center'},trackTitle:{fontFamily:'Helvetica-Bold',fontSize:14,textAlign:'center'},trackText:{fontSize:10,textAlign:'center',marginTop:4},trackPage:{fontFamily:'Helvetica-Bold',fontSize:10,textAlign:'center'},trackCode:{fontFamily:'Helvetica-Bold',fontSize:18,textAlign:'center',marginTop:2},qr:{width:112,height:112,marginTop:10,marginBottom:6}});
 const usd=(n:number)=>`USD ${n.toFixed(2)}`;
+/** Public tracking of this reception: `url` goes in the QR code and `page` is the address printed to type by hand. */
+export type ReceiptTracking={url:string;page:string};
 /** Customer document (80 mm invoice or receiving receipt): written in the customer's language (`locale`). */
-export function ThermalDocument({reference,invoices,boxes=[],logoPath,receipt=false,locale='es'}:{reference:string;invoices:Invoice[];boxes?:Box[];logoPath:string;receipt?:boolean;locale?:Locale}){
+export function ThermalDocument({reference,invoices,boxes=[],logoPath,receipt=false,locale='es',tracking}:{reference:string;invoices:Invoice[];boxes?:Box[];logoPath:string;receipt?:boolean;locale?:Locale;tracking?:ReceiptTracking}){
  const t=translator(pdfInvoice,locale),stored=(text:string)=>translateMessage(pdfStoredTexts,locale,text);
  const total=invoices.reduce((n,i)=>n+invoiceTotal(i),0);
  const paidByMethod=invoices.flatMap(i=>i.payments??[]).filter(p=>p.status==="confirmado").reduce<Record<string,number>>((s,p)=>({...s,[p.method]:(s[p.method]??0)+Math.round(p.amountUsd*100)}),{});
  const pending=invoices.filter(i=>i.status!=='pagada').reduce((n,i)=>n+invoiceTotal(i),0);
  const estimate=boxes.filter(b=>b.status!=='rechazada').reduce((n,b)=>n+(b.billing?.amountUsd??b.customPriceUsd??0)+(b.excessFeeUsd??0),0);
+ const qr=tracking?qrPath(tracking.url):undefined;
  return <Document title={receipt?t('Recibo {reference}',{reference}):t('Factura {number}',{number:reference})}><Page size={{width:80*72/25.4}} wrap={false} style={s.page}>
  <Image src={{data:readFileSync(logoPath),format:"png"}} style={s.logo}/><Text style={s.title}>{receipt?t('RECIBO DE RECEPCIÓN'):t('FACTURA - VOUCHER')}</Text><Text style={[s.center,s.bold]}>{reference}</Text>
  <Text style={s.center}>{(boxes[0]?.receivedAt??invoices[0]?.issuedAt??'').slice(0,10)}</Text>
@@ -26,6 +30,7 @@ export function ThermalDocument({reference,invoices,boxes=[],logoPath,receipt=fa
  {invoices.map(i=><View key={i.id} style={s.section}><Text style={s.bold}>{i.number}</Text><Text>{t('Estado: {status}',{status:getStatusLabel(i.status,locale)})}</Text>{i.lines.map((l,index)=><View key={index} style={{marginTop:7}} wrap={false}><Text>{l.categoryName??l.categoryId}</Text>{l.description&&<Text style={s.small}>{stored(l.description)}</Text>}<View style={s.row}><Text>{l.quantity} x {usd(l.unitPriceUsd)}</Text><Text style={s.amount}>{usd(l.quantity*l.unitPriceUsd)}</Text></View></View>)}{[[t('Recargo'),i.excessFeeUsd??0],[t('Seguro'),i.insuranceUsd],[t('Entrega'),i.homeDeliveryUsd]].map(([label,value])=>Number(value)>0&&<View key={String(label)} style={s.row}><Text>{label}</Text><Text>{usd(Number(value))}</Text></View>)}<View style={s.row}><Text style={s.bold}>{t('Total factura')}</Text><Text style={s.amount}>{usd(invoiceTotal(i))}</Text></View>{i.payments?.map(p=><View key={p.folio} style={{marginTop:6}} wrap={false}><Text style={s.small}>{t('Folio: {folio}',{folio:p.folio})}</Text><Text style={s.small}>{stored(p.method)} - {stored(p.status)} - {usd(p.amountUsd)}</Text>{p.externalReference&&<Text style={s.small}>{t('Referencia: {reference}',{reference:p.externalReference})}</Text>}<Text style={s.small}>{p.recordedAt.slice(0,10)} / {p.warehouseName??t('Sin ubicación')} / {p.actorName}</Text></View>)}</View>)}
  {Object.keys(paidByMethod).length>0&&<View style={s.section}><Text style={s.bold}>{t('RESUMEN DE PAGOS CONFIRMADOS')}</Text>{Object.entries(paidByMethod).map(([method,cents])=><View key={method} style={s.row}><Text>{stored(method)}</Text><Text>{usd(cents/100)}</Text></View>)}</View>}
  <View style={s.section} wrap={false}><View style={s.row}><Text style={s.total}>{invoices.length?t('TOTAL'):t('ESTIMADO')}</Text><Text style={s.total}>{usd(invoices.length?total:estimate)}</Text></View>{invoices.length>0?<><Text>{t('Pendiente de pago: {amount}',{amount:usd(pending)})}</Text><Text style={s.bold}>{invoices.every(i=>i.status==='pagada')?t('PAGO CONFIRMADO'):invoices.some(i=>i.status==='pendiente-pago-destino')?t('PENDIENTE DE PAGO EN DESTINO'):t('CONSULTA EL ESTADO DE LAS FACTURAS')}</Text></>:<Text>{t('Importe estimado de recepción. Consulta facturas y pagos en el panel; este recibo no acredita un pago.')}</Text>}</View>
+ {tracking&&qr&&<View style={s.track} wrap={false}><Text style={s.trackTitle}>{t('¿Dónde va tu carga?')}</Text><Text style={s.trackText}>{t('Apunta la cámara de tu teléfono a este código:')}</Text><Svg style={s.qr} viewBox={`0 0 ${qr.size} ${qr.size}`}><Path d={qr.path} fill="#000"/></Svg><Text style={s.trackText}>{t('O entra a esta página:')}</Text><Text style={s.trackPage}>{tracking.page}</Text><Text style={s.trackText}>{t('y escribe este número:')}</Text><Text style={s.trackCode}>{reference}</Text></View>}
  <Text style={s.note}>{t('Documento operativo. No sustituye un comprobante fiscal. Solo los pagos confirmados acreditan dinero recibido.')}</Text><Text style={s.note}>A&L Trucking Logistics</Text>
  </Page></Document>;
 }

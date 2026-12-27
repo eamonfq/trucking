@@ -24,8 +24,9 @@ export function TrackingSearch({ dark = false }: { dark?: boolean }) {
           id="tracking-code"
           value={code}
           onChange={(event) => setCode(event.target.value)}
-          placeholder={t("BX-, SH- o TR-")}
+          placeholder={t("Ej. BX-260000")}
           autoComplete="off"
+          autoCapitalize="characters"
           className={`h-15 w-full rounded-lg border-[1.5px] px-4 pl-11 text-base font-medium outline-none transition ${dark ? "border-navy-700 bg-[#141F38] text-white placeholder:text-[#8A96B4] focus:border-brand-300" : "border-line-300 bg-white text-navy-900 placeholder:text-label-600 focus:border-brand-700"}`}
         />
       </div>

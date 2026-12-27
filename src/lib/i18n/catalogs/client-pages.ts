@@ -4,7 +4,7 @@
  */
 export const clientPages = {
   // Marcador de COMPANY.warehouseAddress mientras no haya dirección real (src/lib/config/company.ts)
-  "Dirección de bodega en Miami por confirmar": "Miami warehouse address to be confirmed",
+  "Dirección de bodega en USA por confirmar": "US warehouse address to be confirmed",
   // Compartidos
   "Mis cajas": "My boxes",
   "Mis envíos": "My shipments",

@@ -75,7 +75,7 @@ export default async function LandingPage() {
           <div className="flex min-w-0 flex-col gap-7">
             <p className="inline-flex w-fit items-center gap-3 rounded-full border border-navy-700 bg-white/6 px-4.5 py-2.5 text-over font-semibold uppercase text-[#F2E9DC]">
               <span aria-hidden="true" className="size-2 rounded-full bg-brand-600" />
-              <span className="hidden sm:inline">{t("Carga terrestre · ")}</span>{t("Miami → México")}
+              <span className="hidden sm:inline">{t("Carga terrestre · ")}</span>{t("USA → México")}
             </p>
             <h1 className="font-display text-[3.25rem] font-extrabold leading-[.86] tracking-[-.05em] text-white sm:text-7xl lg:text-[6.75rem]">
               {t("Envía más,")}<br /><span className="text-brand-300">{t("paga menos.")}</span>
@@ -224,7 +224,7 @@ export default async function LandingPage() {
         <div className="mx-auto grid max-w-[90rem] gap-14 lg:grid-cols-[1fr_1.2fr] lg:items-center">
           <div className="flex flex-col gap-5">
             <p className="text-over font-semibold uppercase text-brand-700">{t("Cobertura")}</p>
-            <h2 className="font-display text-[2.5rem] font-extrabold leading-[.98] tracking-[-.04em] text-navy-900 sm:text-d3">{t("Miami, frontera y el centro de México.")}</h2>
+            <h2 className="font-display text-[2.5rem] font-extrabold leading-[.98] tracking-[-.04em] text-navy-900 sm:text-d3">{t("De USA a la frontera y el centro de México.")}</h2>
             <p className="max-w-lg text-lg leading-relaxed text-ink-700 text-pretty">{t("Consulta los destinos disponibles y confirma con el equipo la zona, modalidad de entrega y fecha estimada antes de coordinar tu envío.")}</p>
             <ul className="mt-2 grid gap-2">
               {flow.destinationCities.map((city) => (
@@ -260,7 +260,7 @@ export default async function LandingPage() {
       <section className="bg-brand-600 px-5 py-24 sm:px-8 lg:px-18">
         <div className="mx-auto flex max-w-[90rem] flex-col items-start justify-between gap-10 lg:flex-row lg:items-center">
           <div className="flex flex-col gap-4">
-            <h2 className="font-display text-[2.5rem] font-extrabold leading-[.98] tracking-[-.04em] text-white sm:text-d3">{locker ? t("Tu casillero en Miami, listo para empezar.") : t("Tu próxima entrega, organizada desde tu cuenta.")}</h2>
+            <h2 className="font-display text-[2.5rem] font-extrabold leading-[.98] tracking-[-.04em] text-white sm:text-d3">{locker ? t("Tu casillero en USA, listo para empezar.") : t("Tu próxima entrega, organizada desde tu cuenta.")}</h2>
             <p className="max-w-xl text-lg leading-relaxed text-white/85 text-pretty">{locker ? t("Crea tu cuenta y confirma tu correo para acceder a tu casillero y organizar tus compras.") : t("Crea tu cuenta, confirma tu correo y coordina la recepción de tus cajas con A&L.")}</p>
           </div>
           <Link href="/registro" className="inline-flex min-h-14 shrink-0 items-center gap-2.5 rounded-lg bg-white px-8 text-base font-semibold text-navy-900 transition hover:-translate-y-0.5">{t("Crear mi cuenta")} <span aria-hidden="true">→</span></Link>

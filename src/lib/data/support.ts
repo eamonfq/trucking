@@ -11,7 +11,7 @@ export const supportTickets: SupportTicket[] = [
     updatedAt: "2026-08-31T14:20:00.000Z",
     messages: [
       { id: "msg-001", author: "cliente", authorName: "Mariana Demo", body: "Necesito cambiar a la persona que recibe el envío SH-260003 porque mi hermana ya no estará en esa dirección.", at: "2026-08-30T16:10:00.000Z" },
-      { id: "msg-002", author: "soporte", authorName: "Operaciones A&L", body: "Ya lo revisamos. Mientras el camión no salga de Miami podemos cambiar al destinatario; registra la persona nueva en Destinatarios y responde aquí con su nombre.", at: "2026-08-31T14:20:00.000Z" },
+      { id: "msg-002", author: "soporte", authorName: "Operaciones A&L", body: "Ya lo revisamos. Mientras el camión no salga de la bodega podemos cambiar al destinatario; registra la persona nueva en Destinatarios y responde aquí con su nombre.", at: "2026-08-31T14:20:00.000Z" },
     ],
   },
   {

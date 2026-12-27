@@ -25,7 +25,7 @@ export default async function TrackingPage() {
         <div className="flex max-w-3xl flex-col gap-5">
           <p className="text-over font-semibold uppercase text-brand-300">{t("Rastreo público")}</p>
           <h1 className="font-display text-[2.75rem] font-extrabold leading-[.96] tracking-[-.04em] text-white sm:text-6xl lg:text-[4.5rem]">{t("¿Dónde está tu carga?")}</h1>
-          <p className="text-lg leading-relaxed text-[#A8B2CA] text-pretty">{t("Escribe el folio de tu caja (BX-), tu envío (SH-) o tu camión (TR-). No necesitas cuenta y no mostramos información personal.")}</p>
+          <p className="text-lg leading-relaxed text-[#A8B2CA] text-pretty">{t("Escribe el número grande de tu recibo; empieza con BX. También puedes buscar un envío (SH) o un camión (TR). No necesitas cuenta y no mostramos información personal.")}</p>
         </div>
         <div className="max-w-3xl"><TrackingSearch dark /></div>
         <div className="flex flex-wrap items-center gap-3">

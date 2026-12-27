@@ -39,3 +39,10 @@ it('prints customer documents in the customer language, also when an admin downl
  await invoicePdf(new Request('http://localhost/?formato=termico'),{params:Promise.resolve({id:'i'})});
  expect(mocks.thermal).toHaveBeenLastCalledWith(expect.objectContaining({reference:'AL-1',locale:'en'}));
 });
+it('prints how to track the whole reception, with the public address from the settings',async()=>{
+ mocks.session.mockResolvedValue({role:'admin'});mocks.invoices.mockResolvedValue([]);
+ mocks.boxes.mockResolvedValue([{id:'b2',userId:'u',code:'BX-1-02',receivedAt:'2026-09-17',receptionGroup:{id:'g',code:'BX-1',index:2,total:2}}]);
+ await receptionPdf(new Request('http://interno.test/'),{params:Promise.resolve({id:'b2'})});
+ const {siteUrl}=await import('@/lib/seo');
+ expect(mocks.thermal).toHaveBeenLastCalledWith(expect.objectContaining({reference:'BX-1',tracking:{url:siteUrl('/rastrear/BX-1'),page:new URL(siteUrl('/')).host+'/rastrear'}}));
+});

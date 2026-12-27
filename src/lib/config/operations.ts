@@ -1,6 +1,6 @@
 import type { BoxCategoryId } from "@/lib/config/box-categories";
 
-export const OPERATION_ORIGIN = "Miami, FL";
+export const OPERATION_ORIGIN = "USA";
 
 export const DESTINATION_CITIES = [
   "Ciudad de México",

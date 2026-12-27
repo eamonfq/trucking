@@ -53,7 +53,7 @@ Se pueden agregar, renombrar, ordenar, desactivar/reactivar y eliminar categorí
 
 Las capacidades de camión ya no usan un enum de cinco categorías. Una categoría sin capacidad configurada tiene capacidad **cero**, nunca ilimitada. La validación de creación/edición consulta el catálogo real. Los nombres de categorías se conservan en cajas y líneas de factura; un cambio posterior de nombre/precio no modifica una factura emitida. El tarifario público, el cotizador, recepción, bodega, editores, camiones y manifiestos reconocen categorías nuevas.
 
-Los destinos de viajes también se agregan o retiran en Configuración (uno por línea). Quitar un destino impide usarlo en viajes nuevos, sin borrar ni cambiar rutas históricas. El origen de esta operación sigue siendo Miami; esto no implementa múltiples bodegas.
+Los destinos de viajes también se agregan o retiran en Configuración (uno por línea). Quitar un destino impide usarlo en viajes nuevos, sin borrar ni cambiar rutas históricas. El origen es el almacén de EE. UU. de cada camión (ver ALMACENES-ORIGEN-DESTINO.md).
 
 La configuración usa revisión optimista para rechazar pantallas desactualizadas y se guarda de forma transaccional con el tarifario. Los identificadores/cantidades inválidos, nombres duplicados y catálogos sin categorías activas se rechazan. Los estados operativos y roles siguen siendo reglas estructurales protegidas: no son catálogos libremente editables.
 

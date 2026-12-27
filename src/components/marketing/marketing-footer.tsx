@@ -26,7 +26,7 @@ export async function MarketingFooter() {
       <div className="mx-auto grid max-w-[90rem] gap-12 px-5 pb-10 pt-20 sm:px-8 lg:grid-cols-[1.4fr_repeat(3,1fr)] lg:px-18">
         <div className="flex flex-col gap-5">
           <BrandLogo inverse className="h-7 w-auto" />
-          <p className="max-w-xs text-sm leading-6 text-[#A8B2CA]">{t("Carga terrestre de Miami a México con precio fijo por categoría de caja.")}</p>
+          <p className="max-w-xs text-sm leading-6 text-[#A8B2CA]">{t("Carga terrestre de USA a México con precio fijo por categoría de caja.")}</p>
         </div>
         <FooterColumn title={t("Servicio")}>{service.map((item) => <Link key={item.href} href={item.href} className="text-sm text-[#A8B2CA] transition hover:text-white">{t(item.label)}</Link>)}</FooterColumn>
         <FooterColumn title={t("Cuenta")}>{account.map((item) => <Link key={item.href} href={item.href} className="text-sm text-[#A8B2CA] transition hover:text-white">{t(item.label)}</Link>)}</FooterColumn>
@@ -38,7 +38,7 @@ export async function MarketingFooter() {
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-[90rem] flex-col gap-2 px-5 py-6 text-xs text-[#8A96B4] sm:flex-row sm:justify-between sm:px-8 lg:px-18">
           <span>© 2026 A&amp;L Trucking Logistics</span>
-          <span className="flex flex-wrap items-center gap-4"><span>{t("Miami, USA → México")}</span><LanguageSwitcher tone="dark" /></span>
+          <span className="flex flex-wrap items-center gap-4"><span>{t("USA → México")}</span><LanguageSwitcher tone="dark" /></span>
         </div>
       </div>
     </footer>

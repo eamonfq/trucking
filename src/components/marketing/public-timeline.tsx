@@ -17,12 +17,6 @@ export const TRACKING_SEQUENCES = {
 
 export type TrackingKind = keyof typeof TRACKING_SEQUENCES;
 
-export function trackingProgress(kind: TrackingKind, status: string) {
-  const sequence = TRACKING_SEQUENCES[kind];
-  const index = sequence.indexOf(status as never);
-  return index < 0 ? 0 : index / (sequence.length - 1);
-}
-
 export function PublicTimeline({ kind, status, events, locale = "es" }: { kind: TrackingKind; status: string; events: TimelineEvent[]; locale?: Locale }) {
   const t = translator(marketing, locale);
   const sequence = TRACKING_SEQUENCES[kind];
@@ -34,7 +28,9 @@ export function PublicTimeline({ kind, status, events, locale = "es" }: { kind: 
         status: step,
         event: events.findLast((item) => item.to === step),
         state: index < currentIndex ? ("done" as const) : index === currentIndex ? ("current" as const) : ("pending" as const),
-      }));
+      }))
+      // Lo que llega al mostrador nunca tuvo prealerta: no se muestra como una etapa cumplida.
+      .filter((step) => step.status !== "pre-alertada" || step.event || step.state !== "done");
 
   return (
     <ol className="relative flex flex-col" aria-label={t("Historial de la carga")}>

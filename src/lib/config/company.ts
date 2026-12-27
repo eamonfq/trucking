@@ -3,7 +3,7 @@ export const COMPANY = {
   shortName: "A&L",
   tagline: "Envía más, paga menos",
   route: "USA → México",
-  warehouseAddress: "Dirección de bodega en Miami por confirmar",
+  warehouseAddress: "Dirección de bodega en USA por confirmar",
   supportEmail: "Correo de soporte por confirmar",
   supportPhone: "Teléfono por confirmar",
 } as const;

@@ -28,7 +28,7 @@ export default async function ClientDashboard() {
   return <>
     <SectionTitle eyebrow={t("Panel del cliente")} title={t("Hola, {name}", { name: user.firstName })} description={t("Aquí tienes un panorama claro de tus cajas, envíos y pagos.")} action={<Link href="/cliente/cotizador" className="inline-flex min-h-11 items-center justify-center rounded-full bg-orange-500 px-5 text-sm font-bold text-white">{t("Cotizar una caja")}</Link>} />
     <div className="mt-7 grid gap-5 xl:grid-cols-[1.2fr_.8fr]">
-      <LockerCard lockerCode={user.lockerCode} holderName={`${user.firstName} ${user.paternalLastName}`} warehouseAddress={COMPANY.warehouseAddress === "Dirección de bodega en Miami por confirmar" ? t("Dirección de bodega en Miami por confirmar") : COMPANY.warehouseAddress} originMode={flow.originMode} />
+      <LockerCard lockerCode={user.lockerCode} holderName={`${user.firstName} ${user.paternalLastName}`} warehouseAddress={COMPANY.warehouseAddress === "Dirección de bodega en USA por confirmar" ? t("Dirección de bodega en USA por confirmar") : COMPANY.warehouseAddress} originMode={flow.originMode} />
       <Card className="flex flex-col justify-between">
         <div>
           <p className="text-sm font-semibold text-navy-500">{t("Saldo pendiente")}</p>

@@ -25,6 +25,7 @@
     "@hookform/resolvers": "^5.2.2",
     "@react-pdf/renderer": "^4.3.1",
     "@zxing/browser": "^0.2.1",
+    "@zxing/library": "^0.23.0",
     "jsbarcode": "^3.12.3",
     "lucide-react": "^0.544.0",
     "mysql2": "^3.23.3",

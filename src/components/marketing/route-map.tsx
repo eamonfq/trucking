@@ -19,13 +19,13 @@ const BRANCHES = [
   { d: "M336 428 L 292 452", opacity: 0.8 },
 ];
 
-const MAIN_ROUTE = "M800 330 C 700 300, 600 210, 520 196 C 440 182, 390 190, 352 192";
+const MAIN_ROUTE = "M720 84 C 660 84, 600 100, 540 128 C 470 160, 420 186, 352 192";
 
 /** `progress` de 0 a 1 pinta el tramo ya recorrido sobre la ruta principal. */
 export function RouteMap({ progress }: { progress?: number }) {
   const t = useT(marketing);
   return (
-    <svg viewBox="0 0 900 520" fill="none" role="img" aria-label={t("Mapa esquemático de la ruta: Miami, cruce por Nuevo Laredo y distribución al centro de México")} className="h-full w-full">
+    <svg viewBox="0 0 900 520" fill="none" role="img" aria-label={t("Mapa esquemático de la ruta: USA, cruce por Nuevo Laredo y distribución al centro de México")} className="h-full w-full">
       <defs>
         <pattern id="route-grid" width="30" height="30" patternUnits="userSpaceOnUse">
           <path d="M30 0 H0 V30" fill="none" stroke="#2C3D66" strokeWidth="1" />
@@ -37,10 +37,10 @@ export function RouteMap({ progress }: { progress?: number }) {
       {progress !== undefined && <path d={MAIN_ROUTE} pathLength={100} stroke="#F2914E" strokeWidth="5" strokeLinecap="round" strokeDasharray={`${Math.max(0, Math.min(1, progress)) * 100} 100`} />}
       {BRANCHES.map((branch) => <path key={branch.d} d={branch.d} stroke="#F2914E" strokeWidth="3" opacity={branch.opacity} />)}
 
-      <circle cx="800" cy="330" r="11" fill="#fff" />
-      <circle cx="800" cy="330" r="22" fill="none" stroke="#fff" strokeWidth="1.5" opacity=".45" />
-      <text x="800" y="374" textAnchor="middle" fontFamily="Inter, system-ui, sans-serif" fontWeight="700" fontSize="17" fill="#fff">Miami</text>
-      <text x="800" y="394" textAnchor="middle" fontFamily="Inter, system-ui, sans-serif" fontWeight="400" fontSize="13" fill="#8A96B4">{t("Bodega de origen")}</text>
+      <circle cx="720" cy="84" r="11" fill="#fff" />
+      <circle cx="720" cy="84" r="22" fill="none" stroke="#fff" strokeWidth="1.5" opacity=".45" />
+      <text x="720" y="128" textAnchor="middle" fontFamily="Inter, system-ui, sans-serif" fontWeight="700" fontSize="17" fill="#fff">USA</text>
+      <text x="720" y="148" textAnchor="middle" fontFamily="Inter, system-ui, sans-serif" fontWeight="400" fontSize="13" fill="#8A96B4">{t("Bodega de origen")}</text>
 
       <rect x="336" y="176" width="32" height="32" rx="6" transform="rotate(45 352 192)" fill="#E8621C" />
       <text x="352" y="132" textAnchor="middle" fontFamily="Inter, system-ui, sans-serif" fontWeight="400" fontSize="13" fill="#F2914E">{t("Cruce fronterizo")}</text>

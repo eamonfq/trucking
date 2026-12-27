@@ -4,7 +4,7 @@ export const marketing = {
   "A&L Trucking Logistics, ir al inicio": "A&L Trucking Logistics, go to home page",
   // Buscador de rastreo
   "Número de guía": "Tracking number",
-  "BX-, SH- o TR-": "BX-, SH- or TR-",
+  "Ej. BX-260000": "E.g. BX-260000",
   "Rastrear": "Track",
   // Guía de empaque
   "Así debe viajar": "This is how it should travel",
@@ -18,7 +18,7 @@ export const marketing = {
   "Cartón húmedo o debilitado": "Wet or weakened cardboard",
   "Deformada o sin forma cuadrada": "Misshapen or no longer square",
   // Mapa de la ruta
-  "Mapa esquemático de la ruta: Miami, cruce por Nuevo Laredo y distribución al centro de México": "Schematic route map: Miami, crossing at Nuevo Laredo, and distribution to central Mexico",
+  "Mapa esquemático de la ruta: USA, cruce por Nuevo Laredo y distribución al centro de México": "Schematic route map: USA, crossing at Nuevo Laredo, and distribution to central Mexico",
   "Bodega de origen": "Origin warehouse",
   "Cruce fronterizo": "Border crossing",
   "Ciudad de México": "Mexico City",

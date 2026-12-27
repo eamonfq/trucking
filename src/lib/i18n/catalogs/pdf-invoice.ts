@@ -42,6 +42,10 @@ export const pdfInvoice = {
   "PENDIENTE DE PAGO EN DESTINO": "PAYMENT DUE AT DESTINATION",
   "CONSULTA EL ESTADO DE LAS FACTURAS": "CHECK THE STATUS OF YOUR INVOICES",
   "Importe estimado de recepción. Consulta facturas y pagos en el panel; este recibo no acredita un pago.": "Estimated receiving amount. Check invoices and payments in your dashboard; this receipt is not proof of payment.",
+  "¿Dónde va tu carga?": "Where is your cargo?",
+  "Apunta la cámara de tu teléfono a este código:": "Point your phone's camera at this code:",
+  "O entra a esta página:": "Or go to this page:",
+  "y escribe este número:": "and enter this number:",
   "Documento operativo. No sustituye un comprobante fiscal. Solo los pagos confirmados acreditan dinero recibido.": "Operational document. It does not replace a tax receipt. Only confirmed payments are proof of money received.",
 } as const;
 

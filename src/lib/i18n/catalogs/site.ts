@@ -13,11 +13,11 @@ export const site = {
   "Crear cuenta": "Create account",
   "Recuperar contraseña": "Recover password",
   "Preguntas frecuentes": "Frequently asked questions",
-  "Carga terrestre de Miami a México con precio fijo por categoría de caja.": "Ground freight from Miami to Mexico with a fixed price per box category.",
+  "Carga terrestre de USA a México con precio fijo por categoría de caja.": "Ground freight from the USA to Mexico with a fixed price per box category.",
   "Servicio": "Service",
   "Cuenta": "Account",
   "Te acompañamos": "We're here to help",
   "Centro de soporte": "Support center",
   "Consulta direcciones de recepción y condiciones de entrega con nuestro equipo antes de enviar.": "Check drop-off addresses and delivery terms with our team before you ship.",
-  "Miami, USA → México": "Miami, USA → Mexico",
+  "USA → México": "USA → Mexico",
 } as const;

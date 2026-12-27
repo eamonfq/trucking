@@ -2,6 +2,23 @@
 
 Una entrada por decisión, la más reciente arriba. Las entradas no se borran: si una decisión cambia, se añade otra que la reemplaza. Las entradas anteriores al 2026-11-06 resumen los documentos por tema, que conservan el detalle.
 
+## 2026-12-26 — El origen se nombra «USA», no «Miami»
+**Decisión:** el sitio, el registro, los paneles y sus textos en inglés dicen que A&L envía de USA a México. En el mapa ilustrativo el origen es «USA». Al editar un camión se muestra su almacén de origen real y, si no tiene, «USA».
+**Motivo:** lo corrigió el dueño: A&L no envía desde Miami. Ese texto venía del demo inicial; los almacenes de origen son El Paso y Chicago.
+
+## 2026-12-26 — El recibo de papel es la entrada al rastreo
+**Decisión:**
+- El número de la recepción, el que encabeza el recibo, también se rastrea y devuelve todas sus piezas. Los folios se comparan primero exactos y después sin guiones ni espacios; si así coinciden dos registros, no se elige ninguno.
+- El recibo térmico lleva un código QR a ese rastreo, además de la dirección y el número para escribirlos a mano.
+- El QR se genera con `@zxing/library`, que ya estaba instalada por el lector de códigos del almacén.
+- El rastreo público no muestra mapa ni fecha estimada mientras no haya datos reales para ellos.
+
+**Motivo:**
+- Casi todos los clientes entregan en el mostrador, muchos no tienen correo ni cuenta, y suelen ser mayores. El recibo es lo único que todos se llevan.
+- En las recepciones de varias piezas, el número grande del recibo no daba resultado en el rastreo.
+- Un mapa con una ruta ajena y una fecha vacía confunden más de lo que informan.
+- Otra librería de QR (`qrcode`, `uqr`) no aportaba nada que no estuviera ya instalado.
+
 ## 2026-11-20 — Todo el sistema en dos idiomas: lo que se envía a una persona va en su idioma
 **Decisión:**
 - El panel del cliente, el admin y el almacén también se traducen al inglés. El dueño confirmó que el equipo usará el admin en inglés.

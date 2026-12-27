@@ -6,7 +6,7 @@ export const adminDashboard = {
   // /admin
   "Centro de control": "Control center",
   "Operación A&L": "A&L operations",
-  "Del ingreso en Miami a la última entrega. Prioridades, carga y clientes en una sola vista.": "From intake in Miami to the final delivery. Priorities, loads and customers in a single view.",
+  "Del ingreso en bodega a la última entrega. Prioridades, carga y clientes en una sola vista.": "From warehouse intake to the final delivery. Priorities, loads and customers in a single view.",
   "Abrir pendientes": "Open to-do list",
   "Pagos por revisar": "Payments to review",
   "Consultas sin respuesta": "Unanswered inquiries",

@@ -37,3 +37,12 @@ it('renders narrow invoices and grouped receipts with long content',async()=>{
   if(process.env.THERMAL_QA==='1'){await mkdir('tmp/pdfs',{recursive:true});await writeFile(`tmp/pdfs/${receipt?'recibo':'factura'}-80mm.pdf`,buffer);}
  }
 },20000);
+it('adds the tracking instructions and QR to the receipt, but not to an invoice',async()=>{
+ const base={reference:'BX-260123',invoices:[],logoPath:path.join(process.cwd(),'public/brand/logoayl.png')};
+ const doc=ThermalDocument({...base,receipt:true,tracking:{url:'https://ejemplo.test/rastrear/BX-260123',page:'ejemplo.test/rastrear'}});
+ const content=JSON.stringify(doc);
+ expect(content).toContain('¿Dónde va tu carga?');expect(content).toContain('ejemplo.test/rastrear');
+ expect(JSON.stringify(ThermalDocument({...base,receipt:true,locale:'en',tracking:{url:'https://ejemplo.test/x',page:'ejemplo.test'}}))).toContain('Where is your cargo?');
+ expect(JSON.stringify(ThermalDocument(base))).not.toContain('¿Dónde va tu carga?');
+ expect((await renderToBuffer(doc)).subarray(0,4).toString()).toBe('%PDF');
+},20000);
