@@ -4,16 +4,18 @@ _Última actualización: 2026-12-26_
 
 ## Dónde quedó el trabajo
 
-- **Rastreo sencillo, recibo con código QR y guion del video para clientes: hechos en local el 2026-12-26, sin commit ni despliegue.** Pensados para clientes mayores que solo usan el mostrador y su recibo.
+- **Rastreo sencillo, recibo con código QR y guion del video para clientes: desplegado en producción el 2026-12-26** (commit `4923042`). Pensados para clientes mayores que solo usan el mostrador y su recibo.
   - **Rastreo público:** acepta el número grande del recibo (`BX-260123`) y muestra todas las piezas con su estado. Antes fallaba en toda recepción de varias piezas (49 de 95 en la copia local). También acepta minúsculas, espacios y falta de guiones. Sin datos personales nuevos.
   - Se quitaron de esa página el mapa Miami → México y la tarjeta de entrega estimada vacía. El titular dice dónde está la carga («Tu carga va en camino a México.»), y la prealerta ya no aparece como etapa cumplida en las cajas que nunca la tuvieron.
   - **Recibo térmico:** al pie, «¿Dónde va tu carga?» con un código QR, la dirección de la página (de `NEXT_PUBLIC_SITE_URL`) y el número en grande.
   - `@zxing/library` pasa a ser dependencia directa; ya estaba instalada como dependencia del lector de códigos.
   - Verificado: 418 tests unitarios, lint, `tsc` y build en verde; recorrido en el navegador a 390 px en español e inglés, sin errores de consola ni desborde. El QR de un recibo generado con la copia local se leyó con el lector de macOS y abre su recepción. Integración: 89 de 89 en 8 de 10 ejecuciones; las otras dos fallaron en 2 pruebas por una prueba inestable anterior a estos cambios (ver «Pendiente › Código»).
-  - **Siguiente paso:** revisar los cambios, hacer commit y desplegar. Después, imprimir un recibo en la impresora térmica del mostrador y leer el QR con un iPhone y un Android.
+  - Despliegue (incluye también el cambio de «Miami» por «USA»): respaldo previo `ayl_real-20261227T030241Z.sql.gz` (verificado con gzip y SHA-256), `./deploy.sh` y «Deploy OK». Antes, con Node 22: 418 tests unitarios, 89 de integración, lint, `tsc` y build en verde.
+  - Después del despliegue: `/`, `/como-funciona`, `/registro`, `/login`, `/rastrear` y `/rastrear/BX-260000` responden 200 en los dos idiomas y sin «Miami»; `/cliente` sin sesión redirige al login; no hay errores nuevos en PM2. El rastreo de una recepción real y el recibo con QR no se probaron en producción, solo en local.
+  - **Siguiente paso:** imprimir un recibo en la impresora térmica del mostrador y leer el QR con un iPhone y un Android.
   - **Guion:** docs/guion-video-clientes.md, pendiente de aprobación y de los datos que debe confirmar el dueño.
-- **«Miami» quitado de todo el sitio: hecho en local el 2026-12-26, sin commit ni despliegue.** Lo pidió el dueño: A&L envía de USA a México. Afectaba a la portada, el pie, el acceso, el registro, el panel del cliente y el admin, en español e inglés. **Producción lo sigue mostrando hasta el próximo despliegue.**
-  - Verificado: 418 tests unitarios, lint, `tsc` y build en verde; portada, cómo funciona, registro, acceso y rastreo sin «Miami» en los dos idiomas y sin errores de consola. Integración no se repitió: solo cambian textos.
+- **«Miami» quitado de todo el sitio: desplegado en producción el 2026-12-26** (commit `4923042`). Lo pidió el dueño: A&L envía de USA a México. Afectaba a la portada, el pie, el acceso, el registro, el panel del cliente y el admin, en español e inglés.
+  - Verificado: 418 tests unitarios, lint, `tsc` y build en verde; portada, cómo funciona, registro, acceso y rastreo sin «Miami» en los dos idiomas y sin errores de consola.
   - Por confirmar: el mapa de la portada sigue mostrando el cruce por Nuevo Laredo.
 - **Producción vaciada de operaciones el 2026-11-20**, a pedido del dueño. Se conservaron clientes, destinatarios, direcciones, personal y configuración, y los folios continúan (detalle en docs/decisiones.md). Verificado después: no queda nada operativo, el sitio responde, un folio borrado muestra «No encontramos ese folio» y no hay errores nuevos en PM2. Si hubiera que deshacerlo: restaurar `~/Respaldos/ayl-produccion/ayl_real-20261120T213939Z.sql.gz`.
 - **Todo el sistema en español e inglés: desplegado en producción el 2026-11-22** (commit `d9ec3eb`; fases 1 a 4 hechas en local el 2026-11-20).
@@ -43,7 +45,7 @@ _Última actualización: 2026-12-26_
   - Con las 228 piezas reales en bodega, el prellenado da 16 filas (200 cajas en una, más 15 de vehículos) en lugar de 228.
   - Detalle en docs/BILL-OF-LADING.md.
   - **Siguiente paso:** que el cliente lo use y confirme los puntos de «Pendiente › Código».
-- **Producción** (`cargo-deploy:/var/www/trucking`) está en el commit `d9ec3eb` (despliegue del 2026-11-22: sistema en español e inglés). `origin/master` puede ir por delante solo con cambios de `docs/`.
+- **Producción** (`cargo-deploy:/var/www/trucking`) está en el commit `4923042` (despliegue del 2026-12-26: rastreo por recibo, QR y origen USA). `origin/master` puede ir por delante solo con cambios de `docs/`.
 - **Ruido conocido en el log de errores de PM2:** «The Server Reference ID did not match the expected format» (unas 3.900 líneas antes del despliegue). Son peticiones con una cabecera `Next-Action` falsa, de bots; no son fallos de la aplicación.
 - **Regla desde el 2026-11-07:** en cargo no se cambia nada a mano. Solo cambia mediante `./deploy.sh`, con código probado en local y `scripts/respaldo-produccion.sh` justo antes (docs/decisiones.md).
 - **Entorno local integrado** (2026-11-06):
@@ -72,11 +74,12 @@ _Última actualización: 2026-12-26_
 - [ ] **Rastreo público** (`/rastrear/[codigo]`), visto en la misma consulta:
   - ~~con una caja sin envío, el título decía «En bodega en bodega Miami.»~~ Corregido en la fase 1 de idiomas: sin ciudad de destino solo muestra el estado;
   - la dirección de bodega del casillero sigue siendo el marcador «Dirección de bodega en USA por confirmar» (`src/lib/config/company.ts`), que ven los clientes en su panel. A&L recibe en El Paso y Chicago;
-  - ~~el mapa es fijo, con la ruta Miami → Nuevo Laredo → centro de México, que no es la de A&L~~ y ~~la entrega estimada sale vacía («— de mes»)~~: quitados del rastreo el 2026-12-26, sin desplegar. El mapa sigue en la portada, como «Recorrido ilustrativo»;
+  - ~~el mapa es fijo, con la ruta Miami → Nuevo Laredo → centro de México, que no es la de A&L~~ y ~~la entrega estimada sale vacía («— de mes»)~~: quitados del rastreo el 2026-12-26. El mapa sigue en la portada, como «Recorrido ilustrativo»;
   - no es GPS y las notas no se publican. Una pieza que se recoge en otra ciudad (p. ej. una moto en Oklahoma registrada en El Paso) aparece «En bodega» desde que se registra. Valorar con el cliente una etapa «Pendiente de recolección» o una nota pública.
 - [ ] **Año fijo en los códigos** `BX-26…`, `SH-26…`, `AL-26-…`, `BOL-26…` y `TR-26…` (`client-actions.ts`, `admin-actions.ts`, `file-actions.ts`, `document-sequence.ts`, `bill-of-lading-actions.ts`). Decidir antes del 2026-12-31 si «26» es el año. Además, `warehouse-actions.ts:40` genera `BX-<uuid8>`, otro formato.
 - [ ] **Escalabilidad de `withStore`:** cada solicitud carga toda la tabla `entities` (1.462 documentos el 2026-11-06), y `/admin/facturas` y `/admin/clientes` ya generan más de 1 MB de HTML. Pasar a tablas propias primero las colecciones que más crecen (`notifications`, `boxes`, `invoices`), o paginar.
 - [ ] **El test de integración falla contra MySQL 5.7** (`changeUser` de mysql2 no reenvía la contraseña, en `tests/integration.test.ts:99`). En 8.0 pasa. Cambiarlo por `USE` si vuelve a usarse la 5.7.
+- [ ] **No correr dos veces a la vez `npm run test:integration`:** los workers de correo y push usan `GET_LOCK`, que es global en la instancia de MySQL, y las ejecuciones se estorban (fallan pruebas de correo y push).
 - [ ] **Prueba de integración inestable** (`tests/integration.test.ts:184-193`): lanza dos restablecimientos de contraseña a la vez y supone que siempre gana el primero (`Updated123!`). Si gana el otro, falla ella y «changes password…», que depende de esa contraseña. Es un error de la prueba: comprobar cuál ganó y usar esa contraseña.
 - [ ] **Sin formateador:** hay líneas de hasta 8.800 caracteres. Valorar Prettier, en un commit de reformateo aparte.
 - [ ] **Documentos antiguos desactualizados:** `DECISIONS.md` (datos en memoria), `DESPLIEGUE-SERVIDOR.md` (MySQL 5.7.39, Node 24) y `clover.md` (dice que está deshabilitado y en producción está activo). También hay PDF y PNG versionados en `tmp/` y `output/`.
@@ -93,7 +96,7 @@ _Última actualización: 2026-12-26_
 - [ ] Responsable y tiempo de respuesta (SLA) de los tickets de soporte.
 
 ## Hecho
-- 2026-12-26: rastreo por número de recibo, recibo con código QR y guion del video para clientes (en local, sin desplegar).
+- 2026-12-26: rastreo por número de recibo, recibo con código QR y guion del video para clientes; origen «USA» en vez de «Miami». Desplegado.
 - 2026-11-20: limpieza de operaciones en producción (se conservan clientes y destinatarios) y numeración de camiones con secuencia protegida (`4db2ce6`, desplegado). Hubo respaldo verificado antes de cada paso.
 - 2026-11-22: despliegue en producción del sistema en español e inglés y de la corrección del error 500 del panel del cliente (commit `d9ec3eb`), con respaldo previo verificado.
 - 2026-11-20: despliegue en producción del bill of lading editable, de `docs/` y de los scripts `deploy.sh` y `respaldo-produccion.sh` (commits `4959f02` y `32d2a30`), con respaldo previo verificado.
