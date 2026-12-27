@@ -20,14 +20,15 @@ import { getLocale } from "@/lib/i18n/server";
 import { translator, type Translator } from "@/lib/i18n/translate";
 import { userLocale } from "@/lib/i18n/user-locale";
 import type { Box, WarehouseGrant } from "@/lib/types";
+import { publicTrackingPath } from "@/lib/utils/tracking-code";
 
 // Written in the customer's language: the notification is stored already translated and the email follows it.
-async function notifyClient(userId: string, compose: (t: Translator<typeof notificationMessages>) => { title: string; body: string }) {
+async function notifyClient(userId: string, compose: (t: Translator<typeof notificationMessages>) => { title: string; body: string }, tracked: Box[] = []) {
   const user=users.find(item=>item.id===userId);
   const locale=userLocale(user),t=translator(notificationMessages,locale);
   const {title,body}=compose(t);
   notifications.unshift({id:crypto.randomUUID(),userId,title,body,createdAt:new Date().toISOString(),read:false});
-  if(user) await sendEmail({to:user.email,subject:title,heading:title,body,actionLabel:t("Ver mis paquetes"),actionUrl:siteUrl()+"/cliente/cajas",locale});
+  if(user) await sendEmail({to:user.email,subject:title,heading:title,body,...(tracked.length?{actionLabel:t("Rastrear mi carga"),actionUrl:siteUrl()+publicTrackingPath(tracked)}:{actionLabel:t("Ver mis paquetes"),actionUrl:siteUrl()+"/cliente/cajas"}),locale});
 }
 
 export async function saveAdminPrealert(input: unknown, id?: string) {
@@ -151,7 +152,7 @@ export async function scanLoad(truckId:string,code:string,warehouseId:string) {
     const box=boxes.find(b=>b.code===code.trim().toUpperCase());
     if(!box)return {ok:false as const,error:"Código de paquete no encontrado."};
     const result=await assignBoxToTruck(truckId,box.id,{code:code.trim().toUpperCase(),warehouseId});
-    if(result.ok)await notifyClient(box.userId,t=>({title:t("Paquete cargado"),body:t("{code} fue escaneado al ingresar al camión {truck}. Destino: {destination}.",{code:box.code,truck:result.truck.code,destination:String(warehouses.find(w=>w.id===warehouseId)?.name)})}));
+    if(result.ok)await notifyClient(box.userId,t=>({title:t("Paquete cargado"),body:t("{code} fue escaneado al ingresar al camión {truck}. Destino: {destination}.",{code:box.code,truck:result.truck.code,destination:String(warehouses.find(w=>w.id===warehouseId)?.name)})}),[box]);
     return result;
   });
 }
@@ -179,7 +180,7 @@ export async function loadSelectedPackages(truckId:string,boxIds:string[],wareho
     // One notification per client, not one email per piece.
     for(const userId of new Set(assigned.map(box=>box.userId))){
       const count=assigned.filter(box=>box.userId===userId).length;
-      await notifyClient(userId,t=>({title:t("Carga registrada"),body:t("{count} paquete(s) fueron cargados al camión {truck}. Destino: {destination}.",{count,truck:truck.code,destination:String(warehouses.find(w=>w.id===warehouseId)?.name)})}));
+      await notifyClient(userId,t=>({title:t("Carga registrada"),body:t("{count} paquete(s) fueron cargados al camión {truck}. Destino: {destination}.",{count,truck:truck.code,destination:String(warehouses.find(w=>w.id===warehouseId)?.name)})}),assigned.filter(box=>box.userId===userId));
     }
     return {ok:true as const,assigned,truck:structuredClone(trucks.find(t=>t.id===truckId)!),count:assigned.length};
   });
@@ -208,7 +209,7 @@ export async function scanUnload(truckId:string,warehouseId:string,code:string) 
     if(truck.boxIds.every(id=>boxes.some(b=>b.id===id&&b.unloadScan))&&truck.status!=="en-destino"){
       truck.timeline.push({from:truck.status,to:"en-destino",actor:actor.id,at,note:"Todas las descargas del viaje fueron confirmadas por escaneo."});truck.status="en-destino";
     }
-    await notifyClient(box.userId,t=>({title:t("Paquete recibido en {warehouse}",{warehouse:warehouse.name}),body:note}));
+    await notifyClient(box.userId,t=>({title:t("Paquete recibido en {warehouse}",{warehouse:warehouse.name}),body:note}),[box]);
     return {ok:true as const,code:box.code,message:note};
   });
 }

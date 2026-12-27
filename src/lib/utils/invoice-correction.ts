@@ -1,15 +1,16 @@
 import type { Invoice, PaymentRecord } from "@/lib/types";
 import type { InvoiceCorrection } from "@/lib/schemas/invoice-correction";
 import { invoiceTotal } from "./invoices";
+import { businessDay } from "@/lib/utils/format";
 
 export function isCloverInvoice(invoice: Invoice) {
   return !!invoice.cloverPaymentId || invoice.collectionMethod === "clover" || invoice.paymentReport?.method === "clover" || !!invoice.payments?.some(payment => payment.method === "clover");
 }
 
 export function invoiceCorrectionDraft(invoice: Invoice): InvoiceCorrection {
-  return {issuedDate:invoice.issuedAt.slice(0,10),dueDate:invoice.dueAt.slice(0,10),status:invoice.status,insuranceUsd:invoice.insuranceUsd,homeDeliveryUsd:invoice.homeDeliveryUsd,excessFeeUsd:invoice.excessFeeUsd??0,
+  return {issuedDate:businessDay(invoice.issuedAt),dueDate:businessDay(invoice.dueAt),status:invoice.status,insuranceUsd:invoice.insuranceUsd,homeDeliveryUsd:invoice.homeDeliveryUsd,excessFeeUsd:invoice.excessFeeUsd??0,
     lines:invoice.lines.map(line=>({...line,categoryName:line.categoryName??line.categoryId,description:line.description??""})),
-    payments:(invoice.payments??[]).map(payment=>({folio:payment.folio,method:payment.method as InvoiceCorrection["payments"][number]["method"],amountUsd:payment.amountUsd,status:payment.status,externalReference:payment.externalReference??"",recordedDate:payment.recordedAt.slice(0,10),warehouseId:payment.warehouseId??""}))};
+    payments:(invoice.payments??[]).map(payment=>({folio:payment.folio,method:payment.method as InvoiceCorrection["payments"][number]["method"],amountUsd:payment.amountUsd,status:payment.status,externalReference:payment.externalReference??"",recordedDate:businessDay(payment.recordedAt),warehouseId:payment.warehouseId??""}))};
 }
 
 // Validate everything before changing any stored entity or allocating payment folios.
@@ -48,5 +49,5 @@ export function validateInvoiceCorrection(invoice: Invoice, data: InvoiceCorrect
 }
 
 export function correctedPayment(previous: PaymentRecord, data: InvoiceCorrection["payments"][number], location?:{id:string;name:string}) {
-  return {...previous,method:data.method,amountUsd:data.amountUsd,status:data.status,externalReference:data.externalReference||undefined,recordedAt:data.recordedDate===previous.recordedAt.slice(0,10)?previous.recordedAt:`${data.recordedDate}T12:00:00.000Z`,warehouseId:location?.id,warehouseName:location?.name};
+  return {...previous,method:data.method,amountUsd:data.amountUsd,status:data.status,externalReference:data.externalReference||undefined,recordedAt:data.recordedDate===businessDay(previous.recordedAt)?previous.recordedAt:`${data.recordedDate}T12:00:00.000Z`,warehouseId:location?.id,warehouseName:location?.name};
 }

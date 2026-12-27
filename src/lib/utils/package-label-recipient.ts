@@ -1,4 +1,4 @@
-import type {Address,Box,Recipient} from '@/lib/types';
+import type {Address,Box,Recipient,Shipment} from '@/lib/types';
 import {formatDeliveryAddress} from './address-display';
 
 /** Preserve the receipt's delivery snapshot; resolve only missing legacy addresses. */
@@ -11,4 +11,9 @@ export function packageLabelRecipient(box:Box,people:readonly Recipient[],addres
  if(snapshot)return {...snapshot,address:recorded??linked??snapshot.address};
  if(person)return {name:person.name,phone:person.phone,address:linked};
  return undefined;
+}
+
+/** Quién debe recibir la caja: lo registrado en la pieza (igual que su etiqueta) y, si falta, lo del envío. */
+export function expectedRecipient(box:Box,shipment:Shipment|undefined,people:readonly Recipient[]){
+ return packageLabelRecipient(box,people,[])??shipment?.recipientSnapshot??people.find(p=>p.id===shipment?.recipientId&&p.userId===box.userId);
 }

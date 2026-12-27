@@ -21,7 +21,7 @@ export function allowedPushEndpoint(value:string){
 export const subscriptionSchema=z.object({endpoint:z.string().max(2048).refine(allowedPushEndpoint),keys:z.object({auth:z.string().regex(/^[A-Za-z0-9_-]{22}$/),p256dh:z.string().regex(/^[A-Za-z0-9_-]{87}$/)})});
 export function operationalEmail(input:EmailInput){
  if(input.expiresAt||!input.actionUrl)return false;
- try{const target=new URL(input.actionUrl),site=new URL(process.env.NEXT_PUBLIC_SITE_URL??'http://localhost:3100');return target.origin===site.origin&&(target.pathname==='/cliente'||target.pathname.startsWith('/cliente/'))&&!target.search&&!target.hash;}catch{return false;}
+ try{const target=new URL(input.actionUrl),site=new URL(process.env.NEXT_PUBLIC_SITE_URL??'http://localhost:3100');return target.origin===site.origin&&['/cliente','/rastrear'].some(path=>target.pathname===path||target.pathname.startsWith(path+'/'))&&!target.search&&!target.hash;}catch{return false;}
 }
 // Same transaction and consolidated event as email, but independent delivery.
 export async function queueEmailPush(id:string,input:EmailInput){

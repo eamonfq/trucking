@@ -22,6 +22,7 @@ import { TRUCK_STATUSES, type Driver, type Truck } from "@/lib/types";
 import { truckActions, trucksManager } from "@/lib/i18n/catalogs/trucks-manager";
 import { useLocale, useMessageTranslator, useT } from "@/lib/i18n/provider";
 import { localizeTruckRoute } from "@/lib/utils/reception-display";
+import { businessDay } from "@/lib/utils/format";
 
 type TruckInput = z.input<typeof truckSchema>;
 
@@ -82,7 +83,7 @@ export function TruckManager({ initial, initialDrivers }: { initial: Truck[]; in
       <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         <Input tone="dark" label={t("Placa")} placeholder="FLA-2604" error={errors.plate?.message} {...register("plate")} />
         <Select tone="dark" label={t("Chofer")} options={[{ value: "", label: t("Selecciona") }, ...drivers.filter((driver) => driver.active).map((driver) => ({ value: driver.id, label: `${driver.name} · ${driver.license}` })), { value: "new", label: t("+ Alta rápida") }]} error={errors.driverId?.message} {...register("driverId")} />
-        <Input tone="dark" label={t("Fecha de salida")} type="date" min={new Date().toISOString().slice(0, 10)} error={errors.departureDate?.message} {...register("departureDate")} />
+        <Input tone="dark" label={t("Fecha de salida")} type="date" min={businessDay(new Date())} error={errors.departureDate?.message} {...register("departureDate")} />
         <Select tone="dark" label={t("Destino inicial (configura paradas en el detalle)")} options={destinations.map((city) => ({ value: city, label: city }))} error={errors.destinationCity?.message} {...register("destinationCity")} />
       </div>
       {driverId === "new" && <div className="mt-4 grid gap-4 rounded-2xl bg-white/8 p-4 md:grid-cols-3"><Input tone="dark" label={t("Nombre del chofer")} error={errors.newDriverName?.message} {...register("newDriverName")} /><Input tone="dark" label={t("Teléfono")} placeholder="+13055550199" error={errors.newDriverPhone?.message} {...register("newDriverPhone")} /><Input tone="dark" label={t("Licencia")} error={errors.newDriverLicense?.message} {...register("newDriverLicense")} /></div>}

@@ -41,6 +41,7 @@ import { translator } from "@/lib/i18n/translate";
 import { userLocale } from "@/lib/i18n/user-locale";
 import { messageStatus } from "@/lib/services/reception-email-layout";
 import { administrativeAddressSchema as customerAddressSchema, customerProfileSchema, administrativeRecipientSchema as customerRecipientSchema, internalNoteSchema, lockerCodeSchema, quickCustomerSchema } from "@/lib/schemas/customer";
+import { publicTrackingPath } from "@/lib/utils/tracking-code";
 
 const adminActor = "Operaciones A&L";
 const now = () => new Date().toISOString();
@@ -350,7 +351,7 @@ export async function receiveBox(input: unknown) {
   const notification = pushNotification(customer.id, rejected ? t("Caja rechazada") : t("Caja recibida"), rejected ? t("{code} fue rechazada: {reason}.", { code, reason: String(parsed.data.rejectionReason) }) : t("{code} fue registrada en bodega como {category}.", { code, category: String(box.categoryName) }));
   let invoice: Invoice | undefined;
   if (!rejected && (flow.billingMoment === "al-recibir" || parsed.data.invoiceNow)) { invoice = await createInvoiceForBoxes(customer.id, [box], adminActor); invoice.receptionActorId=(await requireAdminUser(["recepcion"])).id; }
-  await sendEmail({ to: customer.email, subject: rejected ? t("Recepción rechazada {code}", { code }) : t("Caja recibida {code}", { code }), heading: rejected ? t("La recepción requiere tu atención") : t("Tu caja ya está en bodega"), body: notification.body, actionLabel: t("Ver mis cajas"), actionUrl: `${siteUrl()}/cliente/cajas`, locale });
+  await sendEmail({ to: customer.email, subject: rejected ? t("Recepción rechazada {code}", { code }) : t("Caja recibida {code}", { code }), heading: rejected ? t("La recepción requiere tu atención") : t("Tu caja ya está en bodega"), body: notification.body, ...(rejected ? { actionLabel: t("Ver mis cajas"), actionUrl: `${siteUrl()}/cliente/cajas` } : { actionLabel: t("Rastrear mi carga"), actionUrl: siteUrl() + publicTrackingPath([box]) }), locale });
   return { ok: true as const, suggestion, code, box, invoice, notification };
 
   });
@@ -398,7 +399,7 @@ export async function transitionTruckState(truckId: string, note?: string) {
   }
   const truckCode = result.value.truck.code, truckStatus = result.value.truck.status;
   userIds.forEach((userId) => { const locale = userLocale(users.find((user) => user.id === userId)), t = translator(notificationMessages, locale); pushNotification(userId, t("Tu carga avanzó de etapa"), t("El camión {truck} cambió a {status}.", { truck: truckCode, status: getStatusLabel(truckStatus, locale).toLowerCase() })); });
-  await Promise.all(users.filter((user) => userIds.has(user.id)).map((user) => { const locale = userLocale(user), t = translator(notificationMessages, locale); return sendEmail({ to: user.email, subject: t("Actualización {truck}", { truck: truckCode }), heading: t("Tu carga avanzó de etapa"), body: t("El camión {truck} cambió al estado {status}.", { truck: truckCode, status: messageStatus(truckStatus, locale) }), actionLabel: t("Ver seguimiento"), actionUrl: `${siteUrl()}/cliente/envios`, locale }); }));
+  await Promise.all(users.filter((user) => userIds.has(user.id)).map((user) => { const locale = userLocale(user), t = translator(notificationMessages, locale); return sendEmail({ to: user.email, subject: t("Actualización {truck}", { truck: truckCode }), heading: t("Tu carga avanzó de etapa"), body: t("El camión {truck} cambió al estado {status}.", { truck: truckCode, status: messageStatus(truckStatus, locale) }), actionLabel: t("Rastrear mi carga"), actionUrl: siteUrl() + publicTrackingPath(boxes.filter((box) => box.userId === user.id && result.value.truck.boxIds.includes(box.id))), locale }); }));
   return { ok: true as const, truck: result.value.truck, changedBoxes: result.value.changedBoxIds.length, changedShipments: result.value.changedShipmentIds.length, generatedInvoices };
 
   });

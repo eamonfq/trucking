@@ -1,6 +1,6 @@
 import {expect,it} from 'vitest';
-import type {Address,Box,Recipient} from '@/lib/types';
-import {packageLabelRecipient} from './package-label-recipient';
+import type {Address,Box,Recipient,Shipment} from '@/lib/types';
+import {expectedRecipient,packageLabelRecipient} from './package-label-recipient';
 import {formatDeliveryAddress} from './address-display';
 const empty:Address={id:'a',userId:'u',label:'Principal',street:'',exteriorNumber:'',neighborhood:'',postalCode:'',municipality:'',state:''};
 const address:Address={...empty,references:'Bodega Valle de Juárez'};
@@ -27,4 +27,14 @@ it('does not hide real fields or references behind a legacy missing-address labe
  expect(formatDeliveryAddress({...address,label:'Sin dirección'})).toBe('Bodega Valle de Juárez');
  expect(formatDeliveryAddress({...empty,label:'Sin dirección',street:'Calle Principal',exteriorNumber:'42'})).toBe('Calle Principal 42');
  expect(formatDeliveryAddress({...empty,label:'Sin dirección'})).toBe('');
+});
+it('shows at delivery who was registered at reception, even without a shipment',()=>{
+ expect(expectedRecipient(box,undefined,[])?.name).toBe('Destinatario Ejemplo');
+ expect(expectedRecipient({...box,recipientSnapshot:undefined},undefined,[person])?.name).toBe('Destinatario Ejemplo');
+});
+it('prefers the piece correction over the shipment and falls back to the shipment',()=>{
+ const shipment={recipientId:'r',recipientSnapshot:{name:'Del envío',phone:'1',address:empty}} as unknown as Shipment;
+ expect(expectedRecipient({...box,recipientSnapshot:{...box.recipientSnapshot!,name:'Corregido'}},shipment,[person])?.name).toBe('Corregido');
+ expect(expectedRecipient({...box,recipientId:undefined,recipientSnapshot:undefined},shipment,[person])?.name).toBe('Del envío');
+ expect(expectedRecipient({...box,recipientId:undefined,recipientSnapshot:undefined},undefined,[person])).toBeUndefined();
 });

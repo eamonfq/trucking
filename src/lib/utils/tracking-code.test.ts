@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Box, Shipment, Truck } from "@/lib/types";
-import { findTracked, normalizeTrackingCode } from "./tracking-code";
+import { findTracked, normalizeTrackingCode, publicTrackingPath } from "./tracking-code";
 
 const box = (code: string, group?: { id: string; code: string; index: number; total: number }) => ({ id: `id-${code}`, code, receptionGroup: group }) as unknown as Box;
 const data = {
@@ -45,5 +45,21 @@ describe("findTracked", () => {
   });
   it("normaliza sin guiones, espacios ni minúsculas", () => {
     expect(normalizeTrackingCode(" bx-260123_01 ")).toBe("BX26012301");
+  });
+});
+
+describe("publicTrackingPath", () => {
+  const pieces = data.boxes;
+  it("abre el recibo cuando las cajas son de una sola recepción", () => {
+    expect(publicTrackingPath([pieces[0]!, pieces[1]!])).toBe("/rastrear/BX-260123");
+    expect(publicTrackingPath([pieces[1]!])).toBe("/rastrear/BX-260123");
+    expect(publicTrackingPath([pieces[2]!])).toBe("/rastrear/BX-260124");
+  });
+  it("abre el buscador cuando son de varios recibos o no hay cajas", () => {
+    expect(publicTrackingPath([pieces[0]!, pieces[2]!])).toBe("/rastrear");
+    expect(publicTrackingPath([])).toBe("/rastrear");
+  });
+  it("lleva a un código que el rastreo encuentra", () => {
+    for (const piece of pieces.slice(0, 4)) expect(findTracked(publicTrackingPath([piece]).split("/").pop()!, data)).not.toBeNull();
   });
 });

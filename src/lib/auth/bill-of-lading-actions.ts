@@ -9,6 +9,7 @@ import { billsOfLading, boxes, trucks, warehouses } from "@/lib/db/collections";
 import { billOfLadingSchema, type BillOfLading } from "@/lib/schemas/bill-of-lading";
 import { billOfLadingFromTruck, billOfLadingTotals, blankBillOfLading, groupTruckCargo } from "@/lib/utils/bill-of-lading";
 import { clone } from "@/lib/services/delay";
+import { businessDay } from "@/lib/utils/format";
 
 const createSchema = z.object({ truckId: z.string().trim().max(80).optional() });
 const latest = () => [...billsOfLading].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))[0];
@@ -26,8 +27,8 @@ export async function createBillOfLading(input: unknown) {
     const code = `BOL-26${String(nextDocumentSequence("billOfLading")).padStart(4, "0")}` as const;
     const previous = latest();
     const draft = truck
-      ? billOfLadingFromTruck({ number: code, today: now.slice(0, 10), truck, boxes: [...boxes], warehouses: [...warehouses], previous })
-      : blankBillOfLading({ number: code, date: now.slice(0, 10), previous });
+      ? billOfLadingFromTruck({ number: code, today: businessDay(now), truck, boxes: [...boxes], warehouses: [...warehouses], previous })
+      : blankBillOfLading({ number: code, date: businessDay(now), previous });
     // Prefilled data from older records must respect the same limits as a manual edit.
     const content = billOfLadingSchema.safeParse(draft);
     if (!content.success) return { ok: false as const, error: `Los datos del camión no caben en el formato (${content.error.issues[0]?.path.join(" › ")}). Crea uno en blanco.` };

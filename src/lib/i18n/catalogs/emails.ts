@@ -54,6 +54,7 @@ export const emails = {
   "Total facturado: USD {total}. Facturas: {invoices}.": "Total invoiced: USD {total}. Invoices: {invoices}.",
   "El cobro se determinará según la configuración de facturación.": "The charge will be set according to the billing settings.",
   "Ver mis paquetes": "View my packages",
+  "Rastrear mi carga": "Track my shipment",
 
   // Correos de cuenta (src/lib/auth/account-email.ts y user-actions.ts)
   "Confirma tu correo · A&L": "Confirm your email · A&L",

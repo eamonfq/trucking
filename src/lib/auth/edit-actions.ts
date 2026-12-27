@@ -18,6 +18,7 @@ import { sendEmail, siteUrl } from "@/lib/services/email";
 import { notificationMessages } from "@/lib/i18n/catalogs/notifications";
 import { translator } from "@/lib/i18n/translate";
 import { userLocale } from "@/lib/i18n/user-locale";
+import { businessDay } from "@/lib/utils/format";
 
 const money = z.coerce.number().min(0).max(100000).multipleOf(0.01);
 const inputSchema = z.object({
@@ -94,7 +95,7 @@ export async function editOperation(input: unknown) {
           invoice.lines.forEach((_,i)=>{shape[`price${i}`]=money;});
           const data=z.object(shape).strict().parse(values);
           const dueAt=`${data.dueAt}T23:59:59.000Z`;
-          if (!Number.isFinite(Date.parse(dueAt)) || dueAt.slice(0,10)!==new Date(dueAt).toISOString().slice(0,10) || Date.parse(dueAt)<Date.parse(invoice.issuedAt)) throw new Error("El vencimiento debe ser válido y posterior a la emisión.");
+          if (!Number.isFinite(Date.parse(dueAt)) || dueAt.slice(0,10)!==new Date(dueAt).toISOString().slice(0,10) || dueAt.slice(0,10)<businessDay(invoice.issuedAt)) throw new Error("El vencimiento debe ser válido y posterior a la emisión.");
           invoice.lines=invoice.lines.map((line,i)=>({...line,unitPriceUsd:data[`price${i}`] as number}));
           Object.assign(invoice,{dueAt,insuranceUsd:data.insuranceUsd,homeDeliveryUsd:data.homeDeliveryUsd,excessFeeUsd:data.excessFeeUsd});
           if(invoiceTotal(invoice)<=0) throw new Error("El total debe ser positivo para admitir reportes de pago.");

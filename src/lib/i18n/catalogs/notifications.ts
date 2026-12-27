@@ -12,6 +12,7 @@ export const notificationMessages = {
   "Ver mis cajas": "View my boxes",
   "Ver mis paquetes": "View my packages",
   "Ver seguimiento": "View tracking",
+  "Rastrear mi carga": "Track my shipment",
   "Ver conversación": "View conversation",
   "Revisar mi panel": "Check my dashboard",
 

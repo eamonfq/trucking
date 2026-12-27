@@ -52,3 +52,12 @@ function findBox(boxes: Box[], matches: (code: string) => boolean): TrackedRecor
   const pieces = [...receptions.values()][0]!.sort((a, b) => a.receptionGroup!.index - b.receptionGroup!.index);
   return { type: "reception", code: pieces[0]!.receptionGroup!.code!, pieces };
 }
+
+/** Número grande del recibo: el de la recepción si tiene varias piezas; si no, el de la caja. */
+const receiptCode = (box: Box) => box.receptionGroup?.code && box.receptionGroup.total > 1 ? box.receptionGroup.code : box.code;
+
+/** Rastreo público, sin contraseña, para los correos. Si las cajas son de varios recibos, abre el buscador. */
+export function publicTrackingPath(boxes: Box[]) {
+  const codes = [...new Set(boxes.map(receiptCode))];
+  return codes.length === 1 ? `/rastrear/${encodeURIComponent(codes[0]!)}` : "/rastrear";
+}

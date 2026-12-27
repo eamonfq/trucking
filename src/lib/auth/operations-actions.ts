@@ -12,6 +12,7 @@ import { SUPPORT_STATUSES } from "@/lib/types";
 import { notificationMessages } from "@/lib/i18n/catalogs/notifications";
 import { translator } from "@/lib/i18n/translate";
 import { userLocale } from "@/lib/i18n/user-locale";
+import { publicTrackingPath } from "@/lib/utils/tracking-code";
 
 const supportInput = z.object({ ticketId: z.string().min(1), expectedUpdatedAt: z.string().min(1), body: z.string().trim().max(4000).default(""), status: z.enum(SUPPORT_STATUSES) });
 export async function manageSupportTicket(input: unknown) {
@@ -62,7 +63,7 @@ export async function registerDelivery(input: unknown) {
     const title = t("Entrega registrada");
     const body = result.value.completedShipmentIds.length ? t("{code} fue entregada a {name}. Todas las cajas de tu envío fueron entregadas.", { code: box.code, name: receivedBy }) : t("{code} fue entregada a {name}.", { code: box.code, name: receivedBy });
     notifications.unshift({ id: `not-${crypto.randomUUID()}`, userId: box.userId, title, body, createdAt: at, read: false });
-    if (user) await sendEmail({ to: user.email, subject: `${title} · ${box.code}`, heading: title, body, actionLabel: t("Ver seguimiento"), actionUrl: `${siteUrl()}/cliente/cajas/${box.code}`, locale });
+    if (user) await sendEmail({ to: user.email, subject: `${title} · ${box.code}`, heading: title, body, actionLabel: t("Rastrear mi carga"), actionUrl: siteUrl() + publicTrackingPath([box]), locale });
     await audit(actor.id, "delivery.registered");
     return { ok: true as const, box };
   });

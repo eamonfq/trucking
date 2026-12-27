@@ -13,6 +13,7 @@ import { sendEmail,siteUrl } from "@/lib/services/email";
 import { notificationMessages } from "@/lib/i18n/catalogs/notifications";
 import { translator } from "@/lib/i18n/translate";
 import { userLocale } from "@/lib/i18n/user-locale";
+import { businessDay } from "@/lib/utils/format";
 
 const edits=collection<{id:string;kind:string;entityId:string;actorId:string;at:string;reason:string;before:unknown;after:unknown}>("operationalEdits");
 export async function correctInvoice(input:unknown){
@@ -26,7 +27,7 @@ export async function correctInvoice(input:unknown){
     try{validateInvoiceCorrection(invoice,values,warehouses);}catch(error){return {ok:false as const,error:error instanceof Error?error.message:"Revisa los pagos."};}
     const before=structuredClone(invoice),at=new Date().toISOString(),actorName=`${actor.firstName} ${actor.paternalLastName}`;
     Object.assign(invoice,{lines:values.lines,insuranceUsd:values.insuranceUsd,homeDeliveryUsd:values.homeDeliveryUsd,excessFeeUsd:values.excessFeeUsd,status:values.status,
-      issuedAt:values.issuedDate===invoice.issuedAt.slice(0,10)?invoice.issuedAt:`${values.issuedDate}T00:00:00.000Z`,dueAt:values.dueDate===invoice.dueAt.slice(0,10)?invoice.dueAt:`${values.dueDate}T23:59:59.000Z`});
+      issuedAt:values.issuedDate===businessDay(invoice.issuedAt)?invoice.issuedAt:`${values.issuedDate}T00:00:00.000Z`,dueAt:values.dueDate===businessDay(invoice.dueAt)?invoice.dueAt:`${values.dueDate}T23:59:59.000Z`});
     const previous=invoice.payments??[];
     const financialLocked=isCloverInvoice(before);
     if(!financialLocked){
