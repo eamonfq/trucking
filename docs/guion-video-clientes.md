@@ -1,89 +1,60 @@
-# Guion · «El recibo de doña Carmen»
+# Guion · Cómo enviar con A&L, paso a paso
 
-Video para los clientes finales de A&L. **Borrador del 2026-12-26, pendiente de aprobación.** No se ha generado voz ni imagen.
+Video para los clientes finales de A&L. **Reescrito el 2026-12-26** a pedido de Freddy: enseña los dos caminos, registrarse en el sitio y llegar directo a ventanilla. Reemplaza al guion de «El recibo de doña Carmen», que solo mostraba ventanilla (está en el historial de git). El texto que se narra vive en `videos/videos/al-clientes/manifiesto.json`.
 
-## Para quién y qué debe quedar claro
+## Reglas
 
-Lo verán sobre todo personas mayores que entregan su carga en el mostrador y no usan el panel. Al terminar deben recordar tres cosas:
+- **Todo desde el lado del cliente:** ninguna pantalla del admin ni del almacén, salvo que sea imprescindible.
+- **Sin precios:** ni en la voz ni en pantalla. Los verá en su factura.
+- **Público mayor:** una idea por pantalla, letra grande, ritmo pausado y subtítulos siempre. De usted.
+- **Datos ficticios:** Marta Lara, casillero `AL-MX-0000`, recibo `BX-260000` (el sistema no asigna esos números).
+- **Formato:** horizontal, 1920 × 1080, con la apertura del camión. La versión vertical para WhatsApp se hace cuando se apruebe esta.
 
-1. Llevar el nombre y el teléfono de quien recibe en México.
-2. Guardar el recibo.
-3. Con el recibo pueden ver dónde va su carga, sin cuenta ni contraseña.
+## Por qué el flujo es correcto
 
-## Cómo se ve y cómo suena
-
-- **Formato:** vertical, 1080 × 1920, para WhatsApp. Unos 115 segundos, según la voz.
-- **Hilo:** el recibo de papel aparece en todas las escenas; es el protagonista.
-- **Voz:** cálida y pausada, unas 110–120 palabras por minuto, con medio segundo de silencio entre frases. De usted.
-- **Letra:** una sola idea por pantalla, de 3 a 6 palabras, a 90 px o más. Texto oscuro sobre fondo claro. Cada texto dura al menos 3 segundos.
-- **Subtítulos:** siempre, en su propia franja, sin tapar la imagen. Debe entenderse sin sonido.
-- **Movimiento:** tranquilo; sin cortes rápidos ni textos que se muevan mientras se leen.
-- **Teléfono:** una sola acción en todo el video, apuntar la cámara al código del recibo.
-
-## Personajes (ficticios)
-
-- **Doña Carmen Rivas**, 68 años. Manda tres cajas a su hermano.
-- **Ernesto Rivas**, su hermano, en Jalisco.
-- **Recibo de ejemplo:** `BX-260000`, 3 piezas. Ese número no lo asigna el sistema. Teléfonos y direcciones no se leen en pantalla.
+- **Con cuenta:** se registra, confirma su correo, entra y dice su número de casillero al dejar el paquete. Así sus cajas aparecen en «Mis cajas».
+- **En ventanilla:** no necesita cuenta. Rastrea con el código del recibo, con el número o desde el correo.
+- **No se le pide registrarse aparte a quien ya fue atendido en ventanilla:** se crearía otra cuenta sin sus cajas. Si deja su correo, recibe una invitación para activar la suya.
 
 ## Escenas
 
-### 1. Doña Carmen (0:00–0:10)
-- **Narración:** «Ella es doña Carmen. Quiere mandarle tres cajas a su hermano Ernesto, que vive en Jalisco.»
-- **Imagen:** doña Carmen cierra una caja en su mesa. Al lado, una foto de su hermano.
-- **Texto:** «De Estados Unidos a México»
+### Entrada
 
-### 2. Lo que lleva apuntado (0:10–0:25)
-- **Narración:** «Antes de salir, apunta dos cosas: el nombre completo de su hermano, y su teléfono en México. Sin esos datos no se puede registrar la carga.»
-- **Imagen:** su mano escribe en un papel. Los dos renglones se marcan uno por uno.
-- **Texto:** «1. Nombre de quien recibe» · «2. Su teléfono en México»
+- **01 · Dos maneras de enviar:** Con A&L envía sus paquetes a México de dos maneras. Con su cuenta en el sitio, o directo en ventanilla.
 
-### 3. En el mostrador (0:25–0:37)
-- **Narración:** «En A&L reciben sus cajas y le dicen cuánto cuesta el envío. Cada caja lleva una etiqueta con su propio número.»
-- **Imagen:** las tres cajas en el mostrador. Se pega una etiqueta en cada una.
-- **Texto:** «Cada caja lleva su número»
+### Camino 1 · Con su cuenta
 
-### 4. El recibo (0:37–0:49)
-- **Narración:** «Doña Carmen paga, y le dan su recibo. Guárdelo muy bien. Con ese papel puede saber dónde va su carga.»
-- **Imagen:** el recibo sale de la impresora y llena la pantalla. Se detiene en el número grande y el código.
-- **Texto:** «Guarde su recibo»
+- **02 · Cree su cuenta:** Primera manera: con su cuenta. Entre a la página de A&L y toque «Crear mi cuenta». Escriba su nombre, su correo y su teléfono. Elija una contraseña y toque «Continuar». Si quiere, agregue su dirección en México. Después toque «Crear mi cuenta».
+- **03 · Su número de casillero:** Listo. Este es su número de casillero. Apúntelo.
+- **04 · Confirme su correo:** Le llega un correo. Ábralo y toque «Confirmar mi correo». Confirme en la página, y su cuenta queda activa.
+- **05 · Entre a su cuenta:** Ahora entre con su correo y su contraseña. Aquí tiene siempre su número de casillero.
+- **06 · Lleve su paquete:** Lleve su paquete a A&L y diga su número de casillero. Dé también el nombre y el teléfono de quien recibe en México.
+- **07 · Rastree desde su cuenta:** Cuando lo recibimos, su paquete aparece en su cuenta. Abra el menú y toque «Mis cajas». Toque la caja que quiere ver. Ahí mira por dónde va, paso a paso.
 
-### 5. ¿Dónde va mi carga? (0:49–1:08)
-- **Narración:** «Unos días después, quiere saber por dónde van. Abre la cámara de su teléfono y apunta al código del recibo. Toca el aviso que aparece, y listo. No necesita cuenta ni contraseña.»
-- **Imagen:** el teléfono sobre el recibo, el aviso de la cámara y la página real: «Tu carga va en camino a México.», con sus tres piezas.
-- **Texto:** «Apunte la cámara al código» · «Sin contraseña»
+### Camino 2 · En ventanilla
 
-### 6. Si prefiere, pida ayuda (1:08–1:19)
-- **Narración:** «Si se le hace difícil, pídale ayuda a un hijo o a un nieto. Solo necesitan el recibo.»
-- **Imagen:** su nieta le ayuda con el teléfono; el recibo está entre las dos.
-- **Texto:** «Solo necesita el recibo»
+- **08 · Directo en ventanilla:** Segunda manera: directo en ventanilla. No necesita cuenta. Lleve su paquete, y el nombre y el teléfono de quien recibe en México.
+- **09 · Guarde su recibo:** Le entregamos su recibo. Guárdelo bien. Trae un código y su número de rastreo.
+- **10 · Rastree con la cámara:** Para rastrear, apunte la cámara de su teléfono al código y toque el aviso. Y listo: ya ve dónde está su carga.
+- **11 · Rastree con su número:** También puede entrar a la página, escribir su número y tocar «Rastrear». Si no lo tiene, pídalo en ventanilla.
+- **12 · Rastree desde su correo:** Si deja su correo, ahí le llega su número, con un botón para rastrear. También recibe una invitación para activar su cuenta.
 
-### 7. Llegó a México (1:19–1:37)
-- **Narración:** «Cuando la página dice que su carga ya llegó a México, doña Carmen llama a su hermano para avisarle. Si quedó algo por pagar, se paga antes de recibir las cajas.»
-- **Imagen:** la página cambia a «Tu carga ya llegó a México.». Doña Carmen llama por teléfono.
-- **Texto:** «Avísele a su familiar» · «Pague lo pendiente antes de recibir»
+### Final
 
-### 8. Entregado (1:37–1:53)
-- **Narración:** «Ernesto recibe las tres cajas. Y doña Carmen, tranquila en su casa, todavía tiene su recibo. A&L Trucking Logistics. Su carga, de Estados Unidos a México.»
-- **Imagen:** Ernesto abre una caja y sonríe. El recibo en el refrigerador de doña Carmen. El logo se forma a partir de la caja.
-- **Texto:** «Guarde su recibo» · logo · página web y teléfono, cuando estén confirmados
+- **13 · Dónde va su carga:** Así ve cada etapa. Está en bodega. Ya está en el camión. Va en camino a México. Ya llegó a México. Y ya fue entregada.
+- **14 · Cierre:** Con su cuenta o en ventanilla, siempre sabe dónde va su carga. A&L Trucking Logistics, de Estados Unidos a México.
 
 ## Lo que el dueño debe confirmar
 
-- [ ] **Teléfono de A&L para el cierre.** En el sistema sigue «Teléfono por confirmar».
-- [ ] **Dirección y horario del mostrador**, si se quieren mostrar. No usar Miami: las recepciones de la copia local del 6 de noviembre son de Chicago · Arlington Heights.
-- [ ] **Quién avisa cuando la carga llega.** El sistema no avisa a quien recibe, y al cliente solo le escribe si tiene correo. Si el personal llama por teléfono, cambia la escena 7.
-- [ ] **Cómo se entrega en México:** en bodega, a domicilio o las dos, y si quien recibe debe llevar identificación.
-- [ ] **Dónde se paga lo pendiente:** la escena 7 solo dice que se paga antes de recibir.
-- [ ] **Destino del ejemplo:** Jalisco.
-- [ ] **Trato de usted.** La página habla de tú («Tu carga va en camino»); decidir si se deja así.
-- [ ] **Plazos:** el guion no promete ninguno. «Unos días después» es solo parte de la historia.
+- [ ] **Dirección de la bodega en USA:** el cliente lee «por confirmar» al registrarse y en su panel. En el video se ocultó.
+- [ ] **Teléfono de A&L** para el cierre.
+- [ ] **Quién avisa cuando llega la carga:** el sistema solo le escribe al cliente que tiene correo, y nunca a quien recibe.
+- [ ] **Si quien recibe debe llevar identificación** y si hay entrega a domicilio.
 
-## Antes de grabar
+## Antes de la versión final
 
-- [ ] Desplegar el nuevo rastreo y el recibo con código QR. Hoy están solo en local.
-- [ ] Imprimir un recibo en la impresora térmica del mostrador y leer el código con un iPhone y un Android.
-- [ ] Preparar una base local aparte con doña Carmen y sus tres piezas. **Nunca `ayl_real`**, que tiene datos reales.
-- [ ] Aprobar este guion antes de generar la voz.
-
-El panel del cliente (cuenta, facturas, pagos) va en otro video, para quien quiera usarlo o para el familiar que ayuda.
+- [x] Desplegar el rastreo por recibo, el código QR, el botón del correo y la hora de Chicago (2026-12-26).
+- [ ] Aprobar este guion y el borrador.
+- [ ] Generar la voz (requiere aprobación: 1.637 caracteres, unos 821 créditos de ElevenLabs).
+- [ ] Imprimir un recibo en la impresora térmica y leer el código con un iPhone y un Android.
+- [ ] Al publicar, citar el modelo del camión: «FREIGHTLINER CASCADIA» de liebherr996litronic (Sketchfab), CC BY 4.0.

@@ -4,6 +4,15 @@ _Última actualización: 2026-12-26_
 
 ## Dónde quedó el trabajo
 
+- **Cuatro correcciones del recorrido del cliente: desplegadas en producción el 2026-12-26** (commit `0493118`).
+  - Respaldo previo `ayl_real-20261227T040317Z.sql.gz` (gzip verificado) y «Deploy OK». Después: páginas públicas 200 en los dos idiomas y `/cliente` sin sesión redirige al acceso.
+  - El registro ya no arrastra los datos de la cuenta a la dirección. Las 2 direcciones de producción que quedaron mal no se tocaron.
+  - Entregas muestra nombre y teléfono de quien recibe.
+  - Fechas y horas en hora de Chicago (docs/decisiones.md).
+  - Los correos de avance abren el rastreo público, sin contraseña; el push acepta también esos enlaces.
+  - Verificado con Node 22: 429 tests unitarios, lint, `tsc` y build en verde. Integración: 87 de 89 en la primera ejecución (las 2 de la prueba inestable conocida) y 89 de 89 en la segunda. En el navegador, sobre `ayl_recorrido`: registro, Entregas, recepción, correo, rastreo sin sesión y recibo.
+  - Pendiente menor: Admin › Correos y Admin › Edición usan `toLocaleString` sin zona y muestran la hora del servidor.
+- **Video para clientes:** borrador horizontal, sin voz, en `~/dev/proyectos/videos/videos/al-clientes/`. Enseña los dos caminos (con cuenta y en ventanilla), siempre desde el lado del cliente. **Siguiente paso:** que Freddy lo muestre al cliente; después, voz, versión final y vertical. Guion: docs/guion-video-clientes.md.
 - **Rastreo sencillo, recibo con código QR y guion del video para clientes: desplegado en producción el 2026-12-26** (commit `4923042`). Pensados para clientes mayores que solo usan el mostrador y su recibo.
   - **Rastreo público:** acepta el número grande del recibo (`BX-260123`) y muestra todas las piezas con su estado. Antes fallaba en toda recepción de varias piezas (49 de 95 en la copia local). También acepta minúsculas, espacios y falta de guiones. Sin datos personales nuevos.
   - Se quitaron de esa página el mapa Miami → México y la tarjeta de entrega estimada vacía. El titular dice dónde está la carga («Tu carga va en camino a México.»), y la prealerta ya no aparece como etapa cumplida en las cajas que nunca la tuvieron.
@@ -13,10 +22,11 @@ _Última actualización: 2026-12-26_
   - Despliegue (incluye también el cambio de «Miami» por «USA»): respaldo previo `ayl_real-20261227T030241Z.sql.gz` (verificado con gzip y SHA-256), `./deploy.sh` y «Deploy OK». Antes, con Node 22: 418 tests unitarios, 89 de integración, lint, `tsc` y build en verde.
   - Después del despliegue: `/`, `/como-funciona`, `/registro`, `/login`, `/rastrear` y `/rastrear/BX-260000` responden 200 en los dos idiomas y sin «Miami»; `/cliente` sin sesión redirige al login; no hay errores nuevos en PM2. El rastreo de una recepción real y el recibo con QR no se probaron en producción, solo en local.
   - **Siguiente paso:** imprimir un recibo en la impresora térmica del mostrador y leer el QR con un iPhone y un Android.
-  - **Guion:** docs/guion-video-clientes.md, pendiente de aprobación y de los datos que debe confirmar el dueño.
 - **«Miami» quitado de todo el sitio: desplegado en producción el 2026-12-26** (commit `4923042`). Lo pidió el dueño: A&L envía de USA a México. Afectaba a la portada, el pie, el acceso, el registro, el panel del cliente y el admin, en español e inglés.
   - Verificado: 418 tests unitarios, lint, `tsc` y build en verde; portada, cómo funciona, registro, acceso y rastreo sin «Miami» en los dos idiomas y sin errores de consola.
   - Por confirmar: el mapa de la portada sigue mostrando el cruce por Nuevo Laredo.
+- **Recorrido completo del cliente en local (2026-12-26), sin cambios de código:** docs/flujo-cliente-video.md tiene el mapa para el video y las fallas encontradas. Tres graves: el registro mezcla los datos entre pasos, Entregas no muestra quién recibe y las fechas salen en UTC. Corregidas después en local (ver arriba).
+  - La base local `ayl_recorrido` (datos ficticios) se conserva para grabar pantallas.
 - **Producción vaciada de operaciones el 2026-11-20**, a pedido del dueño. Se conservaron clientes, destinatarios, direcciones, personal y configuración, y los folios continúan (detalle en docs/decisiones.md). Verificado después: no queda nada operativo, el sitio responde, un folio borrado muestra «No encontramos ese folio» y no hay errores nuevos en PM2. Si hubiera que deshacerlo: restaurar `~/Respaldos/ayl-produccion/ayl_real-20261120T213939Z.sql.gz`.
 - **Todo el sistema en español e inglés: desplegado en producción el 2026-11-22** (commit `d9ec3eb`; fases 1 a 4 hechas en local el 2026-11-20).
   - Incluye:
@@ -45,7 +55,7 @@ _Última actualización: 2026-12-26_
   - Con las 228 piezas reales en bodega, el prellenado da 16 filas (200 cajas en una, más 15 de vehículos) en lugar de 228.
   - Detalle en docs/BILL-OF-LADING.md.
   - **Siguiente paso:** que el cliente lo use y confirme los puntos de «Pendiente › Código».
-- **Producción** (`cargo-deploy:/var/www/trucking`) está en el commit `4923042` (despliegue del 2026-12-26: rastreo por recibo, QR y origen USA). `origin/master` puede ir por delante solo con cambios de `docs/`.
+- **Producción** (`cargo-deploy:/var/www/trucking`) está en el commit `0493118` (despliegue del 2026-12-26: enlaces de los correos, hora de Chicago, registro y destinatario en Entregas). `origin/master` puede ir por delante solo con cambios de `docs/`.
 - **Ruido conocido en el log de errores de PM2:** «The Server Reference ID did not match the expected format» (unas 3.900 líneas antes del despliegue). Son peticiones con una cabecera `Next-Action` falsa, de bots; no son fallos de la aplicación.
 - **Regla desde el 2026-11-07:** en cargo no se cambia nada a mano. Solo cambia mediante `./deploy.sh`, con código probado en local y `scripts/respaldo-produccion.sh` justo antes (docs/decisiones.md).
 - **Entorno local integrado** (2026-11-06):

@@ -2,6 +2,18 @@
 
 Una entrada por decisión, la más reciente arriba. Las entradas no se borran: si una decisión cambia, se añade otra que la reemplaza. Las entradas anteriores al 2026-11-06 resumen los documentos por tema, que conservan el detalle.
 
+## 2026-12-26 — Las fechas se muestran en hora de Chicago y los correos de avance abren el rastreo público
+**Decisión:**
+- El servidor sigue guardando UTC. Las fechas y horas que pasan por `formatDate`, `formatDateTime` y `businessDay` se muestran en `BUSINESS_TIME_ZONE` (`America/Chicago`), también en el recibo térmico, los campos de fecha de facturas y camiones y el bill of lading.
+- Un día sin hora (`2026-12-28`, o medianoche UTC exacta) no se desplaza.
+- Los correos de recepción, carga, llegada, avance del camión y entrega llevan el botón «Rastrear mi carga» a `/rastrear/<número del recibo>`. Si las cajas son de varios recibos, abre el buscador. Los rechazos y las prealertas siguen llevando al panel.
+- En Entregas manda el destinatario registrado en la pieza, igual que en su etiqueta; el del envío queda de respaldo.
+
+**Motivo:**
+- Desde las 6 p. m. de Chicago, el recibo y el rastreo mostraban el día siguiente. Se eligió una sola zona porque las recepciones se hacen en Chicago; El Paso va una hora antes.
+- Casi ningún cliente activó su cuenta, así que un botón que pide contraseña no le sirve.
+- El destinatario de una pieza se puede corregir después de crear el envío.
+
 ## 2026-12-26 — El origen se nombra «USA», no «Miami»
 **Decisión:** el sitio, el registro, los paneles y sus textos en inglés dicen que A&L envía de USA a México. En el mapa ilustrativo el origen es «USA». Al editar un camión se muestra su almacén de origen real y, si no tiene, «USA».
 **Motivo:** lo corrigió el dueño: A&L no envía desde Miami. Ese texto venía del demo inicial; los almacenes de origen son El Paso y Chicago.
